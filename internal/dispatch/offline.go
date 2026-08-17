@@ -113,7 +113,11 @@ func (b *OfflineBuffer) ListManualReview() []*OfflineEntry {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	out := make([]*OfflineEntry, len(b.manualReview))
-	copy(out, b.manualReview)
+	for i, entry := range b.manualReview {
+		clone := *entry
+		clone.Payload = append([]byte(nil), entry.Payload...)
+		out[i] = &clone
+	}
 	return out
 }
 
